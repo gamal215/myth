@@ -32,6 +32,9 @@
   .rate{display:inline-flex;gap:10px;direction:ltr;margin:2px 0}
   .rate i{width:15px;height:15px;border-radius:50%;border:1.5px solid #F0C46A;display:block}
   .rate i.on{background:#F0C46A;box-shadow:0 0 14px #F0C46A88}
+  #overlay .sub{font-size:14px;color:#F0C46A;font-weight:600;margin:-6px 0 2px}
+  #overlay button.ghost{background:transparent;border:1px solid #F0C46A44;color:#D8C3A6;
+    font-size:15px;padding:11px 24px;margin-top:2px}
   .hide{display:none!important}
 </style>
 </head>
@@ -42,7 +45,8 @@
 <div id="hint"></div>
 <div id="toast"></div>
 <div id="overlay">
-  <h1>الميزان — معبد الرمل</h1>
+  <h1>الميزان</h1>
+  <p class="sub">الليلة التانية: معبد الرمل</p>
   <p class="g">الهدف: وصّل 3 حزم حطب لمشعل المقام قبل ما الشمس تغيب.</p>
   <p>الحطب مرمي في الطريق: عدّي عليه يترفع معاك.<br>العاصفة بتيجي كل شوية — لو خبطتك، حزمة بتقع منك وبترجع لورا.</p>
   <button id="go">ابدأ</button>
@@ -445,8 +449,11 @@ function finish(w2){
     '<p>'+(w2?('وصّلت 3 من 3 حزم حطب<br>والمشعل ولّع · باقي '+Math.ceil(timeLeft)+' ثانية')
             :('وصلت المقام ومعاك '+wood+' من 3 حزم<br>الشمس غابت والمشعل لسه مطفي'))+'</p>'+
     '<p style="font-size:12px;color:#8C8878">© جمال أيمن 2026</p>'+
-    '<button id="again">من الأول</button>';
+    '<button id="again">من الأول</button>'+
+    '<button id="prev" class="ghost">المستوى اللي فات</button>';
   document.getElementById('again').onclick=function(){ reset(); };
+  var pb=document.getElementById('prev');
+  if(pb) pb.onclick=function(){ location.href='https://gamal215.github.io/mistara/myth/'; };
 }
 function reset(){
   wood=0; timeLeft=NIGHT; running=true; over=false; won=false; hitFlash=0; allWood=false;
